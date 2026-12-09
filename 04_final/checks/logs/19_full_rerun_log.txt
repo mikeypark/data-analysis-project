@@ -1,0 +1,30 @@
+[2026-12-07 00:21:28] ~\AppData\Local\Temp\claude\5899011661f6e7fd\d1d33ec4-274d-4aad-8044-c3e2421a1d45\scratchpad\rerun
+> cat logs/run_all.out logs/run_fix.out
+[2026-12-07 00:00:00] START uv run src/preprocess.py
+[2026-12-07 00:06:48] END   preprocess.py  exit=0  408s
+[2026-12-07 00:06:48] START uv run src/features.py
+[2026-12-07 00:11:41] END   features.py  exit=0  293s
+[2026-12-07 00:11:41] START uv run src/validation_report.py
+[2026-12-07 00:13:04] END   validation_report.py  exit=0  83s
+[2026-12-07 00:13:04] START uv run src/data_checks.py
+[2026-12-07 00:13:17] END   data_checks.py  exit=0  13s
+[2026-12-07 00:13:17] START uv run src/eda_features.py
+[2026-12-07 00:13:20] END   eda_features.py  exit=1  3s
+[2026-12-07 00:13:20] START uv run src/q1_cluster.py
+[2026-12-07 00:13:59] END   q1_cluster.py  exit=0  39s
+[2026-12-07 00:13:59] START uv run src/q2_behavior.py
+[2026-12-07 00:14:17] END   q2_behavior.py  exit=0  18s
+[2026-12-07 00:14:17] START uv run src/q3_herding.py
+[2026-12-07 00:15:33] END   q3_herding.py  exit=0  76s
+[2026-12-07 00:15:33] START uv run src/extra_checks.py
+[2026-12-07 00:16:11] END   extra_checks.py  exit=0  38s
+[2026-12-07 00:16:11] START uv run src/model_lookahead.py
+[2026-12-07 00:19:30] END   model_lookahead.py  exit=0  199s
+[2026-12-07 00:19:30] START uv run src/make_appendix.py
+[2026-12-07 00:19:38] END   make_appendix.py  exit=1  8s
+TOTAL 1178s
+[2026-12-07 00:21:04] START uv run src/eda_features.py (83행 고친 복사본)
+[2026-12-07 00:21:10] END   eda_features.py  exit=0  6s
+[2026-12-07 00:21:10] START uv run src/make_appendix.py (83행 고친 복사본)
+[2026-12-07 00:21:11] END   make_appendix.py  exit=0  2s
+[종료 코드 0, 0.1초]

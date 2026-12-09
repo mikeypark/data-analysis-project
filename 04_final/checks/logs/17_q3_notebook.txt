@@ -1,0 +1,22 @@
+In [12]:   (셀 번호 18)
+with open(DATA / 'q3_results.json') as f:
+    q3 = json.load(f)
+
+rt = pd.DataFrame(q3['regime_table'])
+ORDER = ['코로나 이전', '코로나', '회복기', '금리 인상기', 'AI 시기']
+rt['시기'] = pd.Categorical(rt['regime'], categories=ORDER, ordered=True)
+rt = rt.sort_values('시기').reset_index(drop=True)
+rt = rt.rename(columns={'H': '쏠림', 'H_buy': '늘린쪽', 'H_sell': '줄인쪽', 'n_q': '분기수'})
+print(rt[['시기', '쏠림', '늘린쪽', '줄인쪽', '분기수']].round(2).to_string(index=False))
+print()
+print("-> 회복기가 제일 높음. 코로나/금리/AI 구간은 비슷. 처음 예상과 달랐던 부분.")
+출력:
+    시기   쏠림  늘린쪽  줄인쪽  분기수
+코로나 이전 5.35 5.95 4.82    3
+   코로나 6.07 6.92 5.38    2
+   회복기 8.13 9.86 6.79    6
+금리 인상기 5.94 6.25 5.67    4
+ AI 시기 6.14 6.48 5.83   14
+
+-> 회복기가 제일 높음. 코로나/금리/AI 구간은 비슷. 처음 예상과 달랐던 부분.
+

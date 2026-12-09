@@ -1,0 +1,14 @@
+[2026-12-07 00:17:47] ~\Desktop\서울대 응용공학과\수업\2학기\대규모언어모델\git\data-analysis-project
+> python 04_final/checks/c04_filename_overlap.py --data ~\orca\workspaces\data-analysis-project\대규모언어_프로젝트\data --raw ~\orca\workspaces\data-analysis-project\대규모언어_프로젝트\data/raw
+zip 31개 -> 옛 규칙의 (연도, 분기) 키 30개
+  키 (2024, 1)에 겹친 파일: 01jan2024-29feb2024_form13f.zip, 01mar2024-31may2024_form13f.zip
+옛 코드가 2023Q4 보유를 찾은 키: (2024, 1)
+  (2023Q4 보유는 2024년 1~2월에 공시되므로 01jan2024-29feb2024 파일에 들어 있다)
+
+분기              처음 결과(2차) 기관 수        고친 결과 기관 수
+2023Q2                   6,217             7,025
+2023Q3                   6,242             7,021
+2023Q4                     193             7,452
+2024Q1                   6,544             7,428
+2024Q2                   6,602             7,425
+[종료 코드 0, 1.7초]

@@ -1,0 +1,23 @@
+[2026-12-07 00:21:41] ~\Desktop\서울대 응용공학과\수업\2학기\대규모언어모델\git\data-analysis-project
+> python 04_final/checks/c07_rerun_compare.py --saved ~\orca\workspaces\data-analysis-project\대규모언어_프로젝트\data\processed --rerun ~\AppData\Local\Temp\claude\5899011661f6e7fd\d1d33ec4-274d-4aad-8044-c3e2421a1d45\scratchpad\rerun\data\processed
+결과 파일                     숫자 수      완전히 같음       가장 큰 차이
+data_checks.json           222         222             0
+eda_features.json          357         357             0
+extra_checks.json          120         120             0
+q1_results.json            384         384             0
+q2_results.json            224         224             0
+q3_results.json            458         458             0
+model_results.json         102         102             0
+manager_types.parquet: 기관 8,483 / 8,483, 유형이 같은 기관 8,483
+
+보고서 수치                                        저장된 결과                재실행 결과
+기관-분기 수                                       205174                205174
+단위 2단계 보정 건수                                     942                   942
+추가 정정을 교체로 처리한 건수                                739                   739
+2023Q4 기관 수                                     7452                  7452
+유형별 기관 수                          4573/2007/1564/339    4573/2007/1564/339
+옵션형 보유 변경 규모                                   0.264                 0.264
+회복기 쏠림 점수                                       8.13                  8.13
+모델 AUC (다른 기관 정보 없음)                           0.693                 0.693
+모델 AUC (모두 안다고 가정)                             0.697                 0.697
+[종료 코드 0, 0.8초]

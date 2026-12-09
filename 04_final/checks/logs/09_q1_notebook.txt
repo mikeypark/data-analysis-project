@@ -1,0 +1,80 @@
+In [6]:   (셀 번호 10)
+from sklearn.cluster import KMeans
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import adjusted_rand_score, silhouette_score
+
+SEED = 20261122
+FEATURES = ['log_n', 'excess_conc', 'opt_sqrt']
+ALL_COLS  = FEATURES + ['voting_sole_pct', 'sole_disc_pct']
+
+t = m.copy()
+t['log_n']       = np.log10(t['n_cusip'])          # 보유 종목 수 (로그)
+t['excess_conc'] = np.log10(t['n_cusip'] * t['hhi'])  # HHI: 소수 종목에 몰릴수록 큼. log(n*HHI)로 종목 수와 상관 줄임
+t['opt_sqrt']    = np.sqrt(t['option_pct'].fillna(0))  # 옵션 비중 (제곱근으로 치우침 완화)
+
+g   = t.groupby('CIK')
+... (코드 7줄 생략)
+출력:
+전체 11,754개 기관 중 8분기 이상: 8,483개
+          log_n  excess_conc  opt_sqrt
+count  8483.000     8483.000  8483.000
+mean      1.891        0.597     0.035
+std       0.679        0.377     0.138
+min       0.000        0.000     0.000
+25%       1.531        0.318     0.000
+50%       1.949        0.539     0.000
+75%       2.298        0.804     0.000
+max       3.916        2.710     0.998
+
+In [7]:   (셀 번호 11)
+# k 고르기: ARI 0.85 이상(안정) 중에서 실루엣 최대인 k 선택
+rng  = np.random.default_rng(SEED)
+fits = {}
+rows = []
+
+for k in range(2, 7):
+    X  = StandardScaler().fit_transform(agg[FEATURES])
+    km = KMeans(n_clusters=k, n_init=10, random_state=SEED).fit(X)
+    fits[k] = km
+
+    aris = [adjusted_rand_score(
+                km.labels_[idx := rng.choice(len(X), size=int(len(X)*0.8), replace=False)],
+                KMeans(n_clusters=k, n_init=3, random_state=b).fit(X[idx]).predict(X[idx]))
+            for b in range(15)]
+... (코드 11줄 생략)
+출력:
+     실루엣  ARI 평균  ARI 최소
+k                       
+2  0.353   0.937   0.879
+3  0.398   0.944   0.844
+4  0.417   0.984   0.959
+5  0.349   0.949   0.893
+6  0.354   0.775   0.404
+-> k = 4 선택
+
+In [8]:   (셀 번호 12)
+labels = fits[k_best].labels_
+order  = pd.Series(labels).value_counts().index.tolist()
+remap  = {old: new for new, old in enumerate(order)}
+agg['cluster'] = [remap[x] for x in labels]
+
+def type_name(row):
+    n = 10 ** row['log_n']
+    if row['opt_sqrt']**2 >= 0.2: return '옵션 비중 높은형'
+    if n < 30:                    return '소수 종목 고집중형'
+    if n > 300:                   return '다종목 분산형'
+    return '중간 종목 수형'
+
+prof = agg.groupby('cluster')[FEATURES + ['value_total']].median()
+prof['기관 수']        = agg.groupby('cluster').size()
+... (코드 6줄 생략)
+출력:
+                유형명  기관 수  종목 수 중앙값
+cluster                            
+0          중간 종목 수형  4573       101
+1        소수 종목 고집중형  2007        12
+2           다종목 분산형  1564       470
+3         옵션 비중 높은형   339        53
+
+보고서: 중간 4,573 / 고집중 2,007 / 다종목 1,564 / 옵션 339
+

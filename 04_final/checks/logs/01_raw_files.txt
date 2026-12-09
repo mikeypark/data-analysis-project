@@ -1,0 +1,38 @@
+[2026-12-07 00:16:27] ~\Desktop\서울대 응용공학과\수업\2학기\대규모언어모델\git\data-analysis-project
+> python 04_final/checks/c01_raw_files.py --raw ~\orca\workspaces\data-analysis-project\대규모언어_프로젝트\data/raw --manifest ~\orca\workspaces\data-analysis-project\대규모언어_프로젝트\data/processed/validation/file_manifest.csv
+파일                                     MB  SHA-256 앞 12자  SUBMISSION   INFOTABLE  기록과 비교
+01dec2024-28feb2025_form13f.zip      82.5  11c6a1461051       10,605   3,362,299  같음
+01dec2025-28feb2026_form13f.zip      86.1  ff340fc5dc0b       11,372   3,473,209  같음
+01jan2024-29feb2024_form13f.zip      69.7  ea5e5a9a0124        9,433   2,848,736  같음
+01jun2024-31aug2024_form13f.zip      80.0  b4f31fb94401       10,117   3,278,515  같음
+01jun2025-31aug2025_form13f.zip      82.3  9468ae5e9027       10,799   3,360,306  같음
+01jun2026-31aug2026_form13f.zip      96.1  4db97d5652e2       11,852   3,830,274  같음
+01mar2024-31may2024_form13f.zip      74.6  fe723ad7d3e5        9,884   3,026,705  같음
+01mar2025-31may2025_form13f.zip      84.2  9dc2a285fb48       10,765   3,440,002  같음
+01mar2026-31may2026_form13f.zip      94.8  05f4da8f526c       11,761   3,822,885  같음
+01sep2024-30nov2024_form13f.zip      77.9  1a34fe4db786        9,891   3,201,864  같음
+01sep2025-30nov2025_form13f.zip      81.7  7753ae28988c       10,422   3,267,091  같음
+2019q1_form13f.zip                   44.4  ddc49b87210a        6,887   1,945,558  같음
+2019q2_form13f.zip                   51.6  4d45846cdec0        7,144   2,301,992  같음
+2019q3_form13f.zip                   47.6  4a5934848f80        6,932   2,116,186  같음
+2019q4_form13f.zip                   47.2  385b4cff8585        6,981   2,116,307  같음
+2020q1_form13f.zip                   48.1  126e228c522a        7,285   2,159,065  같음
+2020q2_form13f.zip                   47.4  6aa1320d7acc        7,296   2,163,834  같음
+2020q3_form13f.zip                   46.8  2bcc0bebb7f9        7,157   2,089,408  같음
+2020q4_form13f.zip                   47.8  c1701a139cd9        7,237   2,156,794  같음
+2021q1_form13f.zip                   53.9  8ec0c2bd8083        7,883   2,454,113  같음
+2021q2_form13f.zip                   53.6  362785998a12        7,927   2,376,681  같음
+2021q3_form13f.zip                   59.9  70cb463e1a63        8,096   2,660,728  같음
+2021q4_form13f.zip                   58.0  25030b6c8d4f        7,985   2,569,324  같음
+2022q1_form13f.zip                   61.1  d2b47bc3f5a6        8,921   2,684,317  같음
+2022q2_form13f.zip                   59.8  166fe7f8ea6b        8,906   2,603,731  같음
+2022q3_form13f.zip                   60.1  f09e3588a93a        8,948   2,632,327  같음
+2022q4_form13f.zip                   59.9  9275e86ec07d        9,010   2,622,058  같음
+2023q1_form13f.zip                   68.4  b7dbfa5b3bde        9,201   2,786,017  같음
+2023q2_form13f.zip                   65.7  0b360c45cd80        9,113   2,672,308  같음
+2023q3_form13f.zip                   67.0  68d4a299ff5d        9,108   2,724,039  같음
+2023q4_form13f.zip                   69.6  aaccf592ab3c        9,196   2,886,468  같음
+------------------------------------------------------------------------------------------------
+파일 31개, 압축 용량 2,028MB, SUBMISSION 278,114행, INFOTABLE 85,633,141행
+처리 당시 기록(SHA-256, INFOTABLE 행 수)과 같은 파일: 31/31
+[종료 코드 0, 34.6초]
